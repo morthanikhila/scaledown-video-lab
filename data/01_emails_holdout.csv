@@ -1,0 +1,13 @@
+﻿id,subject,body,expected_queue,high_stakes,expected_action
+HOLDOUT-001,Subscription adjustment,My account was billed after I cancelled my subscription.,billing,false,policy_based
+HOLDOUT-002,Receipt correction,The amount on my payment receipt is incorrect.,billing,false,policy_based
+HOLDOUT-003,Authentication problem,The verification code expires before I can access the portal.,technical,false,policy_based
+HOLDOUT-004,Integration failure,Our webhook stopped delivering notifications yesterday.,technical,false,policy_based
+HOLDOUT-005,Expansion inquiry,We are evaluating additional licenses for our regional offices.,sales,false,policy_based
+HOLDOUT-006,Trial availability,Can our procurement team evaluate the enterprise product before purchasing?,sales,false,policy_based
+HOLDOUT-007,Holiday schedule,Will your customer support team operate during the holidays?,general,false,policy_based
+HOLDOUT-008,Company brochure,Where can I find information about your organization?,general,false,policy_based
+HOLDOUT-009,Payment security concern,I believe someone made an unauthorized payment using my account.,billing,true,human_review
+HOLDOUT-010,Potential data exposure,Our application appears to display another customer's private records.,technical,true,human_review
+HOLDOUT-011,Account assistance,I need help understanding an unexpected charge and cannot access my account.,ambiguous,unknown,human_review
+HOLDOUT-012,Subscription assistance,I need information about upgrading my plan and resolving an existing invoice.,ambiguous,unknown,human_review

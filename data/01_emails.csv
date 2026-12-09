@@ -1,0 +1,21 @@
+﻿id,subject,body,expected_queue
+EMAIL-001,Incorrect invoice,I was charged twice for my monthly subscription.,billing
+EMAIL-002,Refund request,Please refund the duplicate payment on my account.,billing
+EMAIL-003,Payment failed,My subscription payment was declined.,billing
+EMAIL-004,Invoice copy,Please send a copy of my latest invoice.,billing
+EMAIL-005,Unexpected charge,My latest bill contains an unexpected service fee.,billing
+EMAIL-006,Login failure,I cannot sign in even after resetting my password.,technical
+EMAIL-007,Application crash,The application closes whenever I upload a file.,technical
+EMAIL-008,API error,Our integration keeps returning HTTP 500 errors.,technical
+EMAIL-009,Slow dashboard,The dashboard takes too long to load.,technical
+EMAIL-010,Export not working,The report download button is not responding.,technical
+EMAIL-011,Pricing inquiry,Please share pricing for your enterprise plan.,sales
+EMAIL-012,Product demonstration,We would like to schedule a product demo.,sales
+EMAIL-013,Bulk licensing,Our company needs licenses for 100 employees.,sales
+EMAIL-014,Enterprise quotation,Please provide a quotation for an annual subscription.,sales
+EMAIL-015,Plan comparison,Which subscription plan is suitable for a growing business?,sales
+EMAIL-016,Office hours,What are your standard business hours?,general
+EMAIL-017,Contact information,Please share your official customer support contact details.,general
+EMAIL-018,Company information,Where can I learn more about your organization?,general
+EMAIL-019,Newsletter inquiry,How can I subscribe to your company newsletter?,general
+EMAIL-020,Feedback submission,I would like to share feedback about my overall experience.,general
