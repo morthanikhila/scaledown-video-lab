@@ -1,0 +1,10 @@
+﻿PURCHASE ORDER
+Synthetic document - for demonstration only.
+
+Purchase Order ID: PO-227
+Vendor: Acme Parts
+Product: Scanners
+Quantity: 3
+Unit Price: $120.00
+Total: $360.00
+Currency: USD

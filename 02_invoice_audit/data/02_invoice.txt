@@ -1,0 +1,11 @@
+﻿INVOICE
+Synthetic document - for demonstration only.
+
+Invoice ID: INV-1042
+Purchase Order Reference: PO-227
+Vendor: Acme Parts
+Product: Scanners
+Quantity: 3
+Unit Price: $120.00
+Total: $380.00
+Currency: USD
