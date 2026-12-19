@@ -1,66 +1,198 @@
-﻿# Project 02 - AI Invoice Audit
+# Project 02 - AI Invoice Audit
 
-Part of the AICONIC ScaleDown AI Build Cast series.
+Part of the **AICONIC ScaleDown AI Build Cast** series.
 
-## Project Status
+An AI-assisted financial document auditing application that combines schema-driven AI extraction, deterministic validation, financial reconciliation and mandatory human review.
 
-Early-stage development.
+---
 
-Day 01: Environment verification, project initialization,
-synthetic dataset preparation and preliminary documentation.
+## 1. Project Status
 
-API integration, reconciliation logic, automated tests,
-dashboard development and performance evaluation are pending.
+**Current milestone:** Day 02 - AI Extraction Foundation
 
-## Business Problem
+**Last updated:** 19 December 2026
 
-Accounts Payable teams must verify supplier invoices against
-purchase orders before processing payments.
+**Development status:** In progress
 
-Manual verification can be time-consuming and susceptible to
-errors, duplicate invoices and inconsistent financial values.
+| Milestone | Status |
+|---|---|
+| Day 01 - Environment and project initialization | Completed |
+| Day 02 - Extraction schema and implementation | Completed |
+| Day 02 - Deterministic extraction validation | Completed |
+| Day 02 - Offline automated testing | Completed |
+| Day 02 - Live API acceptance testing | Completed |
+| Day 02 - Engineering quality inspection | Completed |
+| Day 02 - Documentation and Git closure | In progress |
+| Day 03 - Financial reconciliation | Planned |
+| Expanded synthetic evaluation | Planned |
+| Streamlit dashboard | Planned |
 
-This project explores AI-assisted document extraction combined
-with deterministic financial reconciliation and human review.
+### Engineering Highlights
 
-## Project Objective
+| Metric | Observed Result |
+|---|---:|
+| Offline automated tests passed | 67/67 |
+| Offline test pass rate | 100% |
+| Successful live extraction tests | 2/2 |
+| Correctly extracted fields | 13/13 |
+| Manually evaluated field accuracy | 100% |
+| Mean model-reported confidence | 99.9846% |
+| Mean observed extraction workflow duration | 9.844 seconds |
+| Live extraction validation issues | 0 |
+| Repository quality inspection checks | 11/11 |
+| Manually identified invoice discrepancy | USD 20.00 |
+| Payments authorized | 0 |
 
-Build an AI-assisted invoice auditing application that extracts
-structured information from fictional purchase orders and invoices,
-identifies discrepancies and generates actionable exception reports.
+Live evaluation is limited to two synthetic documents. These results do not establish general model accuracy or production performance.
 
-The application does not authorize payments or make autonomous
-financial decisions.
+---
 
-## Planned Architecture
+## 2. Business Problem
 
-1. Synthetic purchase order and invoice documents.
-2. ScaleDown Extract API.
-3. JSON response parsing and schema validation.
-4. Missing-field validation and multiple-entity resolution.
-5. Decimal-based financial normalization and reconciliation.
-6. Deterministic discrepancy and duplicate detection.
-7. Mandatory human review for exceptions and uncertainty.
-8. Streamlit dashboard with source evidence and audit results.
+Accounts Payable teams must verify supplier invoices against purchase orders before processing payments.
 
-## Technology Stack
+Manual verification can be time-consuming and susceptible to:
 
-- Python 3.13.3
-- ScaleDown Extract API
-- Requests
-- python-dotenv
-- Python Decimal
-- JSON and jsonschema
-- pandas
-- Streamlit
-- unittest
-- Git and GitHub
+- Incorrect invoice totals.
+- Duplicate invoices.
+- Supplier mismatches.
+- Missing financial information.
+- Incorrect quantities and unit prices.
+- Inconsistent currencies.
+- Human data-entry errors.
 
-## Initial Synthetic Dataset
+This project explores AI-assisted document extraction combined with deterministic financial reconciliation and human review.
+
+The intended business outcome is to support financial reviewers with structured information, traceable evidence and actionable exception reports.
+
+Actual operational savings have not yet been measured.
+
+---
+
+## 3. Project Objective
+
+Build an AI-assisted invoice auditing application that:
+
+- Extracts structured information from fictional purchase orders and invoices.
+- Validates AI-generated JSON responses.
+- Detects missing, repeated and conflicting entities.
+- Evaluates extraction confidence.
+- Preserves original source values and evidence.
+- Performs deterministic financial reconciliation.
+- Identifies financial discrepancies and duplicate invoices.
+- Generates actionable exception reports.
+- Routes uncertain or high-risk findings to human reviewers.
+- Presents audit results through a Streamlit dashboard.
+
+The application does not authorize payments or make autonomous financial decisions.
+
+---
+
+## 4. System Architecture
+
+### Processing Workflow
+
+```text
+Synthetic Purchase Order / Invoice
+                 |
+                 v
+        Document Ingestion
+                 |
+                 v
+         Extraction Schema
+                 |
+                 v
+        ScaleDown Extract API
+                 |
+                 v
+         JSON Response Parsing
+                 |
+                 v
+     Response Structure Validation
+                 |
+                 v
+      Mandatory Field Validation
+                 |
+                 v
+       Multiple-Entity Validation
+                 |
+                 v
+     Confidence and Evidence Checks
+                 |
+                 v
+       Integrated Validation Gate
+              /     \
+             /       \
+            v         v
+   Human Review    Ready for
+     Required     Reconciliation
+                       |
+                       v
+              Financial Normalization
+                  [Planned]
+                       |
+                       v
+             Financial Reconciliation
+                  [Planned]
+                       |
+                       v
+              Discrepancy Detection
+                  [Planned]
+                       |
+                       v
+               Human Review Gate
+                  [Planned]
+                       |
+                       v
+              Streamlit Dashboard
+                  [Planned]
+```
+
+### Architectural Principle
+
+AI extraction and financial decision-making are separate responsibilities.
+
+The AI extraction layer identifies what is stated in the source document.
+
+The deterministic reconciliation layer will evaluate whether those extracted values satisfy financial business rules.
+
+A successfully extracted invoice is not necessarily a financially valid invoice.
+
+---
+
+## 5. Technology Stack
+
+| Technology | Purpose | Status |
+|---|---|---|
+| Python 3.13.3 | Core application development | In use |
+| ScaleDown Extract API | AI-powered document extraction | In use |
+| Requests | HTTP communication with API | In use |
+| python-dotenv | Environment variable management | In use |
+| JSON | Structured response representation | In use |
+| jsonschema | Response structure validation | In use |
+| Python Decimal | Confidence validation and financial arithmetic | Partially implemented |
+| unittest | Automated testing | In use |
+| unittest.mock | Offline API response simulation | In use |
+| pathlib | File and directory management | In use |
+| pandas | Structured audit data presentation | Planned |
+| Streamlit | Interactive audit dashboard | Planned |
+| Git | Version control | In use |
+| GitHub | Remote repository management | In use |
+| VS Code | Development environment | In use |
+| PowerShell | Command-line execution | In use |
+
+---
+
+## 6. Synthetic Dataset
+
+All project documents are fictional and intended exclusively for development and evaluation.
+
+### Initial Transaction Pair
 
 | Field | Purchase Order | Invoice |
 |---|---|---|
 | Document ID | PO-227 | INV-1042 |
+| PO reference | Not applicable | PO-227 |
 | Vendor | Acme Parts | Acme Parts |
 | Product | Scanners | Scanners |
 | Quantity | 3 | 3 |
@@ -70,105 +202,1091 @@ financial decisions.
 
 ### Expected Ground Truth
 
-- Recomputed total: $360.00
-- Purchase order total: $360.00
-- Invoice stated total: $380.00
-- Invoice discrepancy: +$20.00
-- Expected outcome: Human review required
+| Financial Attribute | Expected Value |
+|---|---:|
+| Quantity | 3 |
+| Unit price | USD 120.00 |
+| Recomputed total | USD 360.00 |
+| Purchase order stated total | USD 360.00 |
+| Invoice stated total | USD 380.00 |
+| Invoice discrepancy | +USD 20.00 |
+| Variance relative to PO | 5.56% |
 
-These values are manually established expectations,
-not measured application results.
+**Expected financial audit outcome:** Human review required.
 
-## Project Structure
+The invoice contains an intentionally incorrect stated total to evaluate discrepancy detection.
 
-    02_invoice_audit/
-    |-- data/
-    |   |-- 02_po.txt
-    |   |-- 02_invoice.txt
-    |-- tests/
-    |-- README.md
-    |-- INCIDENT_LOG.md
+The initial ground truth was established manually before live extraction testing.
 
-The tests directory is reserved for future implementation.
-Git does not track empty directories.
+The product description is retained in the synthetic dataset but is not currently part of the required extraction schema.
 
-The project will reuse the repository-level sd_client.py
-and existing virtual environment.
+---
 
-## Engineering Guardrails
+## 7. Project Structure
+
+```text
+02_invoice_audit/
+|
+|-- data/
+|   |-- 02_po.txt
+|   |-- 02_invoice.txt
+|
+|-- tests/
+|   |-- test_response_parsing.py
+|   |-- test_mocked_extraction.py
+|
+|-- check_api_connection.py
+|-- extraction_schema.py
+|-- extractor.py
+|-- response_validator.py
+|-- field_validator.py
+|-- entity_validator.py
+|-- evidence_validator.py
+|-- validation_pipeline.py
+|-- run_live_extraction.py
+|
+|-- README.md
+|-- INCIDENT_LOG.md
+```
+
+### File Inventory
+
+| Category | Count |
+|---|---:|
+| Python application modules and scripts | 9 |
+| Python test files | 2 |
+| Synthetic data files | 2 |
+| Documentation files | 2 |
+| Total project files | 15 |
+
+The project reuses the repository-level `sd_client.py` and existing Python virtual environment.
+
+Generated Python cache files and environment credentials are excluded from version control.
+
+---
+
+## 8. Implemented Components
+
+| Component | Engineering Responsibility |
+|---|---|
+| `extraction_schema.py` | Defines the required extraction fields for purchase orders and invoices |
+| `extractor.py` | Reads source documents and orchestrates dependency-injected extraction |
+| `response_validator.py` | Validates API response structure using JSON Schema |
+| `field_validator.py` | Checks mandatory field completeness |
+| `entity_validator.py` | Detects missing, repeated and conflicting entities |
+| `evidence_validator.py` | Evaluates confidence and literal source evidence |
+| `validation_pipeline.py` | Integrates validation controls and human-review decisions |
+| `check_api_connection.py` | Verifies API authentication and available models |
+| `run_live_extraction.py` | Executes controlled live extraction and reports diagnostics |
+| `tests/test_response_parsing.py` | Tests shared-client JSON response parsing |
+| `tests/test_mocked_extraction.py` | Tests mocked extraction workflows and failure scenarios |
+| `INCIDENT_LOG.md` | Records engineering incidents, observations and resolutions |
+
+The modular architecture follows separation of concerns, supporting independent testing, maintainability and future extension.
+
+---
+
+## 9. Extraction Schema
+
+### Purchase Order Fields
+
+| Field | Required | Description |
+|---|---|---|
+| vendor | Yes | Supplier or vendor name |
+| document_id | Yes | Primary purchase order identifier |
+| quantity | Yes | Stated quantity |
+| unit_price | Yes | Original stated unit price |
+| total | Yes | Original stated document total |
+| currency | Yes | Stated currency |
+
+### Invoice Fields
+
+| Field | Required | Description |
+|---|---|---|
+| vendor | Yes | Supplier or vendor name |
+| document_id | Yes | Primary invoice identifier |
+| quantity | Yes | Stated quantity |
+| unit_price | Yes | Original stated unit price |
+| total | Yes | Original stated document total |
+| currency | Yes | Stated currency |
+| po_reference | Yes | Referenced purchase order identifier |
+
+Purchase orders contain six required extraction fields.
+
+Invoices contain seven required extraction fields.
+
+All extracted field values are initially preserved as strings.
+
+Financial values will be normalized using Decimal during the reconciliation stage.
+
+The extraction layer must preserve the stated document total without calculating or silently correcting it.
+
+---
+
+## 10. Deterministic Extraction Validation
+
+The validation pipeline implements four primary controls.
+
+### 10.1 Response Structure Validation
+
+Validates:
+
+- Root response object.
+- Presence of the entities list.
+- Entity object structure.
+- Required entity type and text attributes.
+- Nonempty extracted text.
+- Supported extracted text data type.
+
+Malformed responses are routed to human review.
+
+### 10.2 Mandatory Field Validation
+
+Checks whether all required fields are present for the selected document type.
+
+Missing required fields prevent the document from being marked ready for reconciliation.
+
+### 10.3 Multiple-Entity Validation
+
+| Entity Status | Meaning | Review Required |
+|---|---|---|
+| UNIQUE | Exactly one matching entity | No, if other checks pass |
+| MISSING | No matching entity | Yes |
+| REPEATED | Multiple matching entities with identical raw values | Yes |
+| CONFLICTING | Multiple matching entities with different raw values | Yes |
+
+All matching entities are inspected.
+
+Ambiguous extracted values are not silently resolved.
+
+Original entity text and metadata are preserved for investigation.
+
+### 10.4 Confidence and Source Evidence Validation
+
+The provisional minimum confidence threshold is:
+
+```python
+CONFIDENCE_THRESHOLD = Decimal("0.90")
+```
+
+Human review is required when:
+
+- Confidence metadata is missing.
+- Confidence is invalid.
+- Confidence falls below the threshold.
+- Extracted text cannot be located literally in the source.
+- The source document is empty.
+- No entities are returned.
+
+Confidence scores are validated for finite values within the range of zero to one.
+
+The confidence threshold has not yet been statistically calibrated.
+
+Literal source matching does not independently establish semantic correctness or exact source-offset alignment.
+
+---
+
+## 11. Human-Review Policy
+
+The extraction pipeline supports two principal statuses.
+
+| Status | Meaning |
+|---|---|
+| READY_FOR_RECONCILIATION | Implemented extraction validation controls passed |
+| HUMAN_REVIEW_REQUIRED | Extraction validation failed or uncertainty was detected |
+
+The controlled live runner also reports human review when supported provider or document-processing exceptions occur.
+
+The system does not authorize payments.
+
+```text
+payment_authorized = False
+```
+
+Financial reconciliation will introduce additional review conditions, including supplier mismatches, incorrect totals, currency mismatches and duplicate invoices.
+
+Passing extraction validation does not constitute financial approval.
+
+---
+
+## 12. Day 01 - Project Initialization
+
+**Date:** 14 December 2026
+
+### Objective
+
+Establish the development environment, synthetic dataset and initial project documentation.
+
+### Completed Activities
+
+- Reviewed the Project 02 technical playbook.
+- Verified the existing Python environment.
+- Reused the repository-level virtual environment.
+- Verified Git repository and credential exclusions.
+- Created the Project 02 directory structure.
+- Prepared synthetic purchase order and invoice documents.
+- Established expected financial ground truth.
+- Created initial README documentation.
+- Created the engineering incident log.
+- Preserved the completed Project 01 implementation.
+
+### Deliverables
+
+| Deliverable | Status |
+|---|---|
+| Synthetic purchase order | Completed |
+| Synthetic invoice | Completed |
+| Initial README | Completed |
+| Incident log | Completed |
+
+Day 01 established the initial development foundation.
+
+---
+
+## 13. Day 02 - AI Extraction Foundation
+
+**Date:** 19 December 2026
+
+### Objective
+
+Implement and validate a reliable AI extraction foundation before introducing financial reconciliation.
+
+### Completed Activities
+
+- Inspected the reusable ScaleDown API client.
+- Verified shared-client Python syntax.
+- Designed document-specific extraction schemas.
+- Implemented source document ingestion.
+- Introduced dependency-injected extraction orchestration.
+- Implemented JSON Schema validation.
+- Implemented mandatory field validation.
+- Implemented multiple-entity validation.
+- Implemented confidence and source evidence checks.
+- Integrated deterministic validation controls.
+- Implemented offline response parsing tests.
+- Implemented mocked extraction integration tests.
+- Verified live API connectivity and authentication.
+- Executed controlled live purchase order extraction.
+- Executed controlled live invoice extraction.
+- Compared actual extracted values against synthetic ground truth.
+- Performed repository quality inspection.
+
+Documentation and final regression testing are complete. Git closure remains in progress.
+
+---
+
+## 14. Offline Automated Testing
+
+### Test Results
+
+| Test Suite | Cases | Passed | Failed |
+|---|---:|---:|---:|
+| Response structure validation | 10 | 10 | 0 |
+| Mandatory field validation | 6 | 6 | 0 |
+| Multiple-entity validation | 7 | 7 | 0 |
+| Confidence and evidence validation | 14 | 14 | 0 |
+| Shared-client JSON parsing | 12 | 12 | 0 |
+| Integrated validation pipeline | 10 | 10 | 0 |
+| Mocked extraction integration | 8 | 8 | 0 |
+| **Total** | **67** | **67** | **0** |
+
+**Reported offline test pass rate:** 100%.
+
+These results were collected across the individual development checkpoints. Final consolidated regression execution passed: 67/67 cases.
+
+### Tested Failure Scenarios
+
+- Missing entities list.
+- Invalid entities container.
+- Invalid entity object.
+- Missing extracted text.
+- Numeric extracted text.
+- Whitespace-only extracted text.
+- Invalid root response.
+- Malformed JSON.
+- Missing completion choices.
+- Empty completion choices.
+- Truncated model output.
+- Missing mandatory fields.
+- Repeated matching entities.
+- Conflicting matching entities.
+- Missing confidence metadata.
+- Invalid confidence metadata.
+- Low-confidence extraction.
+- Unsupported confidence values.
+- Extracted text absent from the source.
+- Empty extraction results.
+- Simulated provider failures.
+
+Offline testing uses synthetic fixtures and mocked provider responses without consuming live API credits.
+
+The reported pass rate describes the implemented test cases, not complete software coverage or general AI accuracy.
+
+---
+
+## 15. API Connectivity and Authentication
+
+### Verified API Host
+
+```text
+https://api.scaledown.ai
+```
+
+### API Endpoints Used
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /v1/models | Authentication and model discovery |
+| POST | /v1/chat/completions | AI document extraction |
+
+### Connectivity Diagnostics
+
+| Request | HTTP Status | Observed Outcome |
+|---|---:|---|
+| Unauthenticated HEAD | 403 | HTTPS response received |
+| Unauthenticated GET | 401 | API key header requirement confirmed |
+| Authenticated GET | 200 | Authentication successful |
+
+### Model Discovery
+
+| Metric | Result |
+|---|---|
+| Environment file | Found |
+| API credential | Configured |
+| Authenticated request | Passed |
+| Response JSON | Valid |
+| Available model count | 11 |
+| Extract model available | True |
+| Extract-1 model available | True |
+| Credentials printed | No |
+
+### Shared Client Compatibility
+
+The existing repository-level `sd_client.py` uses a different base URL from the host verified during Project 02 testing.
+
+To preserve Project 01 compatibility, Project 02 uses a temporary process-local host override during controlled live extraction.
+
+The original base URL is restored after execution.
+
+The shared client source remains unchanged.
+
+This approach is intended for controlled single-process diagnostics and is not designed for concurrent production execution.
+
+---
+
+## 16. Live Extraction Acceptance Testing
+
+Two controlled live extraction requests were successfully completed using the ScaleDown Extract model.
+
+### Purchase Order Extraction
+
+| Field | Expected Value | Actual Value | Result |
+|---|---|---|---|
+| Vendor | Acme Parts | Acme Parts | PASS |
+| Document ID | PO-227 | PO-227 | PASS |
+| Quantity | 3 | 3 | PASS |
+| Unit price | $120.00 | $120.00 | PASS |
+| Total | $360.00 | $360.00 | PASS |
+| Currency | USD | USD | PASS |
+
+### Invoice Extraction
+
+| Field | Expected Value | Actual Value | Result |
+|---|---|---|---|
+| Vendor | Acme Parts | Acme Parts | PASS |
+| Document ID | INV-1042 | INV-1042 | PASS |
+| Quantity | 3 | 3 | PASS |
+| Unit price | $120.00 | $120.00 | PASS |
+| Total | $380.00 | $380.00 | PASS |
+| Currency | USD | USD | PASS |
+| PO reference | PO-227 | PO-227 | PASS |
+
+### Combined Evaluation
+
+| Metric | Purchase Order | Invoice | Combined |
+|---|---:|---:|---:|
+| Documents processed | 1 | 1 | 2 |
+| Expected fields | 6 | 7 | 13 |
+| Correct fields | 6 | 7 | 13 |
+| Field-level accuracy | 100% | 100% | 100% |
+| Mean reported confidence | 99.9833% | 99.9857% | 99.9846% |
+| Missing required fields | 0 | 0 | 0 |
+| Conflicting required fields | 0 | 0 | 0 |
+| Low-confidence entities | 0 | 0 | 0 |
+| Validation issues | 0 | 0 | 0 |
+| Workflow duration | 10.978 s | 8.710 s | 19.688 s |
+
+### Field-Level Accuracy
+
+```text
+Field accuracy = Correct fields / Expected fields x 100
+
+Field accuracy = 13 / 13 x 100
+
+Field accuracy = 100%
+```
+
+Accuracy was manually evaluated against independently prepared synthetic ground truth.
+
+The current live runner does not automatically calculate ground-truth accuracy.
+
+### Observed Workflow Duration
+
+```text
+Purchase order: 10.978 seconds
+Invoice:         8.710 seconds
+
+Total:          19.688 seconds
+Mean:            9.844 seconds
+```
+
+Workflow duration includes local processing, network communication and response parsing.
+
+These are two observed executions, not isolated inference latency measurements or statistically established performance benchmarks.
+
+### Validation Outcome
+
+| Control | Purchase Order | Invoice |
+|---|---|---|
+| Response structure | PASS | PASS |
+| Required field completeness | PASS | PASS |
+| Entity uniqueness | PASS | PASS |
+| Confidence and evidence | PASS | PASS |
+| Extraction review required | False | False |
+| Extraction status | READY_FOR_RECONCILIATION | READY_FOR_RECONCILIATION |
+| Payment authorized | False | False |
+
+Model-reported confidence is not equivalent to independently measured extraction accuracy.
+
+---
+
+## 17. Source Evidence and Explainability
+
+The live extraction responses included source offsets for all thirteen extracted entities.
+
+### Purchase Order Evidence
+
+| Field | Confidence | Start Offset | End Offset |
+|---|---:|---:|---:|
+| vendor | 0.999 | 95 | 105 |
+| document_id | 1.0 | 80 | 86 |
+| quantity | 1.0 | 134 | 135 |
+| unit_price | 1.0 | 148 | 155 |
+| total | 1.0 | 163 | 170 |
+| currency | 1.0 | 181 | 184 |
+
+### Invoice Evidence
+
+| Field | Confidence | Start Offset | End Offset |
+|---|---:|---:|---:|
+| vendor | 0.999 | 116 | 126 |
+| document_id | 1.0 | 66 | 74 |
+| quantity | 1.0 | 155 | 156 |
+| unit_price | 1.0 | 169 | 176 |
+| total | 1.0 | 184 | 191 |
+| currency | 1.0 | 202 | 205 |
+| po_reference | 1.0 | 101 | 107 |
+
+Source offsets support traceability between extracted information and source documents.
+
+The current implementation preserves returned entity metadata and performs literal source-text validation.
+
+Exact source-offset alignment has not yet been independently verified.
+
+---
+
+## 18. Preliminary Financial Audit
+
+The live extraction layer correctly preserved the intentionally incorrect invoice total.
+
+### Manual Reconciliation
+
+| Audit Control | Purchase Order | Invoice | Finding |
+|---|---|---|---|
+| Supplier | Acme Parts | Acme Parts | Match |
+| PO identifier/reference | PO-227 | PO-227 | Match |
+| Quantity | 3 | 3 | Match |
+| Unit price | $120.00 | $120.00 | Match |
+| Currency | USD | USD | Match |
+| Stated total | $360.00 | $380.00 | Mismatch |
+| Recomputed total | $360.00 | $360.00 | Invoice arithmetic mismatch |
+
+### Financial Discrepancy
+
+```text
+Expected total = Quantity x Unit price
+
+Expected total = 3 x 120.00
+
+Expected total = USD 360.00
+
+Discrepancy = Invoice total - Expected total
+
+Discrepancy = 380.00 - 360.00
+
+Discrepancy = USD 20.00
+```
+
+### Variance Percentage
+
+```text
+Variance = Discrepancy / PO total x 100
+
+Variance = 20.00 / 360.00 x 100
+
+Variance = 5.56% (rounded)
+```
+
+### Planned Decimal Implementation
+
+```python
+from decimal import Decimal
+
+quantity = Decimal("3")
+unit_price = Decimal("120.00")
+invoice_total = Decimal("380.00")
+
+expected_total = quantity * unit_price
+discrepancy = invoice_total - expected_total
+
+print(expected_total)
+print(discrepancy)
+```
+
+Expected output:
+
+```text
+360.00
+20.00
+```
+
+This example describes the planned financial arithmetic and is not yet part of the implemented reconciliation engine.
+
+### Financial Finding
+
+- Discrepancy amount: USD 20.00.
+- Discrepancy direction: Invoice exceeds expected total.
+- Variance relative to purchase order: 5.56%.
+- Expected financial outcome: Human review required.
+- Automatic payment authorization: Prohibited.
+
+The purchase order total mismatch and invoice arithmetic mismatch describe the same USD 20.00 discrepancy.
+
+They must not be double-counted as USD 40.00.
+
+The financial finding was established through manual comparison of actual extracted values.
+
+Automated financial reconciliation remains pending.
+
+---
+
+## 19. Installation and Environment Setup
+
+### Prerequisites
+
+- Python 3.13.3 or a compatible Python environment.
+- Git.
+- VS Code or another suitable code editor.
+- ScaleDown API credentials for live testing.
+
+The current project reuses the existing repository-level virtual environment.
+
+### Required Packages
+
+```powershell
+python -m pip install requests python-dotenv jsonschema
+```
+
+### Planned Dashboard Dependencies
+
+```powershell
+python -m pip install pandas streamlit
+```
+
+These dependencies are already available in the current development environment.
+
+### Environment Configuration
+
+Configure the API credential in the repository-root `.env` file.
+
+```dotenv
+SCALEDOWN_API_KEY=YOUR_API_KEY_HERE
+```
+
+Never commit the actual API key.
+
+The `.env` file must remain excluded from version control.
+
+---
+
+## 20. Execution Instructions
+
+Execute the following commands from the repository root using PowerShell.
+
+### Verify Python Environment
+
+```powershell
+.\.venv\Scripts\python.exe --version
+```
+
+### Inspect Extraction Schemas
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\extraction_schema.py
+```
+
+### Run Offline Extraction Orchestration
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\extractor.py
+```
+
+### Run Response Structure Tests
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\response_validator.py
+```
+
+### Run Mandatory Field Tests
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\field_validator.py
+```
+
+### Run Multiple-Entity Tests
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\entity_validator.py
+```
+
+### Run Confidence and Evidence Tests
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\evidence_validator.py
+```
+
+### Run Integrated Validation Tests
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\validation_pipeline.py
+```
+
+### Run Shared-Client Response Parsing Tests
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\tests\test_response_parsing.py
+```
+
+### Run Mocked Extraction Integration Tests
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\tests\test_mocked_extraction.py
+```
+
+### Verify API Authentication
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\check_api_connection.py
+```
+
+### Execute Live Purchase Order Extraction
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\run_live_extraction.py po
+```
+
+### Execute Live Invoice Extraction
+
+```powershell
+.\.venv\Scripts\python.exe .\02_invoice_audit\run_live_extraction.py invoice
+```
+
+The live extraction runner requires explicit document selection.
+
+Supported arguments:
+
+- `po`
+- `invoice`
+
+Live API requests may consume API credits.
+
+Routine regression testing should use offline tests rather than repeatedly executing live requests.
+
+---
+
+## 21. Engineering Quality Inspection
+
+### Verified Results
+
+| Quality Control | Result |
+|---|---|
+| Python syntax compilation | Passed |
+| Compilation exit code | 0 |
+| Git branch inspection | Passed |
+| Working-tree inspection | Passed |
+| Existing tracked file inspection | Passed |
+| Project 01 baseline protection | Passed |
+| Shared client protection | Passed |
+| Environment file exclusion | Passed |
+| Virtual environment exclusion | Passed |
+| Tracked environment file inspection | Passed |
+| Python cache exclusion and inventory inspection | Passed |
+
+**Recorded quality inspection result:** 11/11 checks passed, grouped for reporting.
+
+These checks were performed before final documentation changes.
+
+Final regression testing and configured secret-content scanning passed.
+
+### Compilation Command
+
+```powershell
+.\.venv\Scripts\python.exe -m compileall -q .\02_invoice_audit
+```
+
+### Protected Baseline Verification
+
+```powershell
+git diff --name-status 208d11e -- 01_email_router/ sd_client.py
+```
+
+No differences were reported during Day 02 inspection.
+
+### Environment Exclusion Verification
+
+```powershell
+git check-ignore .env .venv/
+```
+
+### Tracked Environment File Verification
+
+```powershell
+git ls-files -- .env .venv/
+```
+
+No tracked environment files were reported.
+
+### Python Cache Exclusion Verification
+
+```powershell
+git check-ignore 02_invoice_audit/__pycache__/ 02_invoice_audit/tests/__pycache__/
+```
+
+Both Python cache directories were confirmed as ignored.
+
+---
+
+## 22. Engineering Guardrails
+
+### Data Protection
 
 - Use synthetic and fictional data only.
-- Keep API credentials in the ignored .env file.
+- Never process real customer financial records during development.
+- Keep API credentials in the ignored `.env` file.
 - Never commit credentials or generated sensitive output.
-- Use Decimal instead of float for financial calculations.
+- Avoid printing API keys in diagnostic output.
+- Disable automatic HTTP redirects for controlled API requests.
+- Do not bypass HTTPS certificate verification.
+
+### AI Reliability
+
 - Validate JSON response structures.
-- Preserve original source values and evidence.
-- Do not silently resolve ambiguous extracted entities.
-- Require human review for discrepancies, missing information,
-  uncertainty and processing failures.
+- Preserve original source values and entity metadata.
+- Inspect all matching entities.
+- Do not silently resolve ambiguous values.
+- Route missing, repeated or conflicting required entities to human review.
+- Route low-confidence or invalid-confidence results to human review.
+- Preserve the stated document total without correction.
+- Independently evaluate extraction accuracy against ground truth.
+
+### Financial Safety
+
+- Use Decimal instead of float for financial calculations.
+- Separate AI extraction from financial reconciliation.
+- Require human review for discrepancies and uncertainty.
+- Prevent discrepancy double-counting.
 - Never authorize payments automatically.
-- Never claim untested performance or financial savings.
+- Never treat model confidence as financial approval.
 
-## Evaluation Strategy
+### Engineering Quality
 
-Functional validation:
-Verify parsing, normalization, calculations and business rules.
+- Perform offline testing before live API requests.
+- Preserve existing project implementations.
+- Record actual test results.
+- Document known limitations and failure scenarios.
+- Avoid unsupported performance, accuracy or financial savings claims.
+- Use selective Git staging and normal Git pushes.
+- Verify credential exclusions before repository closure.
 
-AI performance evaluation:
-Measure field-level extraction accuracy against independently
-prepared ground truth.
+---
 
-Business validation:
-Measure exception detection, missed discrepancies,
-false positives and mandatory human-review behavior.
+## 23. Evaluation Strategy
 
-Planned scenarios include:
+### Functional Validation
 
-- Exact match
-- Incorrect invoice total
-- Supplier mismatch
-- Missing unit price
-- Duplicate invoice number
-- Multiple or conflicting entities
-- Rounding differences
-- Malformed API responses
+Evaluate:
 
-## Development Roadmap
+- JSON parsing.
+- Response structure.
+- Required field completeness.
+- Multiple-entity handling.
+- Confidence validation.
+- Source evidence checks.
+- Financial normalization.
+- Deterministic calculations.
+- Business rule execution.
 
-- [x] Review Project 02 technical playbook
-- [x] Verify existing Python environment
-- [x] Inspect Git repository and credential exclusions
-- [x] Initialize project directories
-- [x] Prepare initial synthetic documents
-- [ ] Verify documentation and final Day 01 files
-- [ ] Validate reusable Extract API client
-- [ ] Implement extraction schema and response parsing
-- [ ] Implement deterministic reconciliation engine
-- [ ] Implement mandatory human-review policies
-- [ ] Develop automated tests
-- [ ] Expand synthetic evaluation dataset
-- [ ] Build Streamlit dashboard
-- [ ] Conduct measured evaluation and document limitations
+### AI Performance Evaluation
 
-## Current Limitations
+Evaluate:
 
-Only one synthetic transaction pair is currently available.
+- Field-level extraction accuracy.
+- Missing-field rate.
+- Conflicting entity rate.
+- Reported confidence.
+- Observed workflow duration.
+- Provider response failures.
 
-No live Extract API calls, automated financial reconciliation,
-performance benchmarks or production validation have been
-completed for Project 02.
+### Business Validation
 
-The initial dataset is a development fixture and is not
-representative of real-world invoice distributions.
+Evaluate:
 
-## References
+- Financial discrepancy detection.
+- Missed discrepancies.
+- False positives.
+- Duplicate invoice detection.
+- Human-review routing.
+- Financial exception classification.
+
+### Synthetic Evaluation Scenarios
+
+| Scenario | Current Status |
+|---|---|
+| Exact financial match | Planned |
+| Incorrect invoice total | Live extraction verified; automated reconciliation pending |
+| Supplier mismatch | Planned |
+| Missing unit price | Offline extraction validation tested |
+| Duplicate invoice number | Planned |
+| Multiple or conflicting entities | Offline validation tested |
+| Repeated identical entities | Offline validation tested |
+| Low-confidence extraction | Offline validation tested |
+| Missing confidence metadata | Offline validation tested |
+| Invalid source evidence | Offline validation tested |
+| Rounding differences | Planned |
+| Malformed API responses | Offline parsing tested |
+| Empty extraction response | Offline validation tested |
+| Provider failure | Mocked failure handling tested |
+
+The dataset will be expanded before broader performance and business validation claims are made.
+
+---
+
+## 24. Engineering Decisions
+
+| Decision | Rationale |
+|---|---|
+| Reuse existing virtual environment | Avoid unnecessary environment duplication |
+| Preserve Project 01 and shared client | Prevent unintended regressions |
+| Use document-specific schemas | Distinguish purchase orders from invoices |
+| Preserve extracted values as strings | Avoid premature financial normalization |
+| Use dependency injection | Enable offline and live extraction workflows |
+| Use JSON Schema validation | Establish a deterministic response contract |
+| Inspect all matching entities | Prevent silent ambiguity resolution |
+| Use a provisional 0.90 confidence threshold | Establish conservative review routing |
+| Preserve source evidence | Support traceability and investigation |
+| Separate extraction and reconciliation | Keep AI interpretation independent from financial rules |
+| Use mocked API responses | Reduce live API dependency during testing |
+| Verify authentication before inference | Isolate connectivity and credential failures |
+| Use a temporary API host override | Preserve existing shared-client source |
+| Require explicit document selection | Reduce accidental live API execution |
+| Use Decimal for financial arithmetic | Avoid binary floating-point currency errors |
+| Prohibit automatic payment authorization | Maintain human oversight |
+| Report measured results only | Maintain evaluation integrity |
+
+---
+
+## 25. Development Roadmap
+
+### Day 01 - Foundation
+
+- [x] Review Project 02 technical playbook.
+- [x] Verify existing Python environment.
+- [x] Inspect Git repository and credential exclusions.
+- [x] Initialize project directories.
+- [x] Prepare initial synthetic documents.
+- [x] Establish financial ground truth.
+- [x] Create initial README and incident log.
+
+### Day 02 - AI Extraction
+
+- [x] Validate reusable Extract API client.
+- [x] Implement document-specific extraction schemas.
+- [x] Implement document ingestion.
+- [x] Implement extraction orchestration.
+- [x] Validate JSON response parsing.
+- [x] Implement response structure validation.
+- [x] Implement mandatory field validation.
+- [x] Implement multiple-entity validation.
+- [x] Implement confidence validation.
+- [x] Implement source evidence validation.
+- [x] Implement extraction human-review policies.
+- [x] Implement integrated validation pipeline.
+- [x] Develop offline automated tests.
+- [x] Develop mocked extraction integration tests.
+- [x] Verify API connectivity and authentication.
+- [x] Execute live purchase order extraction.
+- [x] Execute live invoice extraction.
+- [x] Evaluate extracted fields against ground truth.
+- [x] Perform initial engineering quality inspection.
+- [x] Complete final documentation verification.
+- [x] Update incident log.
+- [x] Execute final consolidated regression tests.
+- [x] Perform secret-content scanning.
+- [ ] Commit and push Day 02 changes.
+- [ ] Verify remote repository synchronization.
+
+### Day 03 - Financial Reconciliation
+
+- [ ] Implement Decimal-based monetary normalization.
+- [ ] Validate purchase order references.
+- [ ] Implement supplier matching.
+- [ ] Validate quantities and unit prices.
+- [ ] Validate currencies.
+- [ ] Recompute invoice totals.
+- [ ] Detect financial discrepancies.
+- [ ] Prevent discrepancy double-counting.
+- [ ] Implement duplicate invoice detection.
+- [ ] Implement mandatory financial human-review policies.
+- [ ] Develop financial reconciliation tests.
+
+### Future Development
+
+- [ ] Expand synthetic evaluation dataset.
+- [ ] Automate ground-truth accuracy evaluation.
+- [ ] Implement exact source-offset validation.
+- [ ] Calibrate confidence thresholds.
+- [ ] Build Streamlit dashboard.
+- [ ] Present source evidence and audit findings.
+- [ ] Generate structured exception reports.
+- [ ] Conduct broader measured evaluation.
+- [ ] Document API cost and operational limitations.
+- [ ] Prepare portfolio demonstration.
+
+---
+
+## 26. Current Limitations
+
+- Only one synthetic transaction pair is currently available.
+- Live extraction evaluation covers two synthetic documents.
+- The observed 100% field accuracy does not establish general model accuracy.
+- The 67 offline test results do not establish complete code coverage.
+- Confidence thresholds have not been statistically calibrated.
+- Literal source matching does not establish semantic correctness.
+- Exact source-offset alignment has not been validated.
+- Unexpected entity types do not yet have a dedicated validation policy.
+- Ground-truth accuracy evaluation is currently manual.
+- Financial value normalization is not yet implemented.
+- Automated financial reconciliation is not yet implemented.
+- Duplicate invoice detection is not yet implemented.
+- The Streamlit dashboard is not yet implemented.
+- API costs have not been measured.
+- The temporary process-local API host override is not designed for concurrent production execution.
+- Provider failures are handled by the controlled diagnostic runner; broader application-level recovery remains pending.
+- Production readiness has not been established.
+- Final Day 02 regression and configured secret scanning passed. Staged-content verification and Git closure remain pending.
+
+The initial synthetic dataset is a development fixture and is not representative of real-world invoice distributions.
+
+---
+
+## 27. Business Value and Engineering Outcomes
+
+| Context | Engineering Action | Observed or Intended Impact |
+|---|---|---|
+| Unstructured financial documents | Implemented schema-driven extraction | Structured financial fields available |
+| Uncertain AI-generated responses | Implemented deterministic validation | Controlled extraction readiness |
+| Ambiguous extracted entities | Inspected all matching entities | Reduced silent ambiguity resolution |
+| Potential extraction errors | Compared against synthetic ground truth | 13/13 correct fields in controlled evaluation |
+| Financial inconsistency | Preserved original invoice total | USD 20.00 discrepancy identified manually |
+| Credential exposure risk | Verified environment exclusions | Reduced accidental credential exposure risk |
+| Existing project regression risk | Preserved shared client and Project 01 | No protected-path differences detected |
+| Financial authorization risk | Explicitly prohibited payment authorization | Human oversight maintained |
+
+Operational efficiency, financial savings and production-scale performance remain unmeasured.
+
+---
+
+## 28. Portfolio Achievement
+
+Developed and validated an AI-powered financial document extraction foundation using Python and ScaleDown Extract, achieving 67 reported passing offline test cases and 13/13 correct field extractions across two synthetic financial documents.
+
+Implemented deterministic response validation, mandatory field checks, multiple-entity detection, confidence validation, source evidence preservation and explicit human-review controls.
+
+Manually identified a USD 20.00 discrepancy between the extracted purchase order and invoice totals while maintaining separation between AI extraction and financial authorization.
+
+---
+
+## 29. Engineering Incident Management
+
+Engineering incidents, observations, root causes, resolutions and preventive actions are documented in:
+
+[INCIDENT_LOG.md](INCIDENT_LOG.md)
+
+The incident log supports engineering traceability, continuous improvement and transparent reporting of development challenges.
+
+---
+
+## 30. References
 
 - ScaleDown AI Technical Video Playbook, Project 02, page 6.
-- ScaleDown Extract documentation:
-  https://docs.scaledown.ai/api-reference/extract
+- ScaleDown Extract documentation: https://docs.scaledown.ai/api-reference/extract
+- Python documentation: https://docs.python.org/3/
+- JSON Schema documentation: https://json-schema.org/
+- Streamlit documentation: https://docs.streamlit.io/
 
-## Author
+---
 
-Nikhila
+## 31. Author
+
+**Nikhila**
+
+AICONIC - ScaleDown AI Build Cast
 
 GitHub: https://github.com/morthanikhila
+
+Project repository: https://github.com/morthanikhila/scaledown-video-lab
+
+---
+
+**Project principle:** AI extracts information. Deterministic logic evaluates financial correctness. Humans retain financial decision authority.
+
+---
+
+## Day 02 - Final Quality Gate Results
+
+Date: 2026-12-19
+
+| Quality Control | Actual Result |
+|---|---|
+| Module-level regression cases | 47/47 passed |
+| Unittest regression cases | 20/20 passed |
+| Total offline regression cases | 67/67 passed |
+| Regression failures | 0 |
+| Unittest execution duration | 0.017 seconds |
+| Python test exit codes | All 0 |
+| Live API requests during regression | 0 |
+| Project files scanned for configured credentials | 15 |
+| Configured credential matches | 0 |
+| Security scan file read errors | 0 |
+| Security scan exit code | 0 |
+| Credentials printed | No |
+| Payments authorized | 0 |
+
+Final offline regression and configured secret-content scanning passed.
+
+The credential scan performs exact-match comparisons against
+configured ScaleDown credentials. It is not a comprehensive
+security audit or historical secret scan.
+
+Staged-content verification, Git commit, push and remote
+synchronization verification remain pending.
