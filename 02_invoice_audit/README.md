@@ -1290,3 +1290,329 @@ security audit or historical secret scan.
 
 Staged-content verification, Git commit, push and remote
 synchronization verification remain pending.
+
+
+
+---
+
+## Day 03 - Deterministic Financial Reconciliation
+
+### Implementation Status
+
+**Status: Implemented and verified through offline acceptance testing.**
+
+Day 03 extends the validated AI extraction foundation
+established during Day 02 with deterministic financial
+reconciliation, business validation controls, source
+evidence preservation, and mandatory human-review routing.
+
+This section supersedes earlier roadmap statements
+that describe deterministic financial reconciliation
+as planned implementation.
+
+The system does not authorize or execute payments.
+
+### Context
+
+AI extraction can identify financial information from
+documents, but extracted values must not be treated
+as financially correct without independent validation.
+
+An invoice may contain valid, accurately extracted
+information while still containing an arithmetic error,
+supplier mismatch, incorrect purchase order reference,
+or duplicate invoice identifier.
+
+### Action
+
+Implemented a deterministic audit layer that separates
+AI-assisted extraction from financial decision logic.
+
+The implementation uses Python Decimal for financial
+normalization, arithmetic, and discrepancy calculations.
+
+The existing extraction validation pipeline remains
+the mandatory entry gate for integrated reconciliation.
+
+### Implemented Components
+
+| Component | Responsibility |
+|---|---|
+| financial_validator.py | Strict Decimal normalization and financial input validation |
+| reconciliation_engine.py | Arithmetic validation and purchase order comparison |
+| business_controls.py | Supplier validation and duplicate invoice detection |
+| integrated_audit.py | Extraction integration, PO reference validation, evidence preservation, and human-review routing |
+| run_audit_scenarios.py | Repeatable offline acceptance testing and workflow measurement |
+
+### Integrated Processing Workflow
+
+    Synthetic Invoice + Purchase Order
+                    |
+                    v
+           AI Extraction Response
+                    |
+                    v
+         Extraction Validation Gate
+                    |
+           +--------+--------+
+           |                 |
+         Valid             Invalid
+           |                 |
+           v                 v
+    Decimal Financial    Extraction
+     Reconciliation       Blocked
+           |                 |
+           v                 |
+     Business Controls       |
+           |                 |
+           +--------+--------+
+                    |
+                    v
+         Human Review Required
+                    |
+                    v
+         Payment Authorized: False
+
+### Financial Validation Policy
+
+- Financial calculations use Decimal rather than float.
+- Financial values must be supplied as strings.
+- Unsupported numeric formats are rejected.
+- Non-finite values are rejected.
+- Currency precision is limited to two decimal places.
+- Silent rounding is not permitted.
+- Supported currency is USD.
+- Quantities must be positive whole numbers.
+- Monetary values must be non-negative.
+- Financial comparisons use zero tolerance.
+- Invalid fields are not replaced with invented values.
+- Original extracted values remain available as evidence.
+
+### Business Validation Policy
+
+Supplier names are normalized using case folding
+and whitespace normalization.
+
+Duplicate invoice detection uses the combination of
+normalized supplier name and normalized invoice ID.
+
+A matching historical record is classified as a
+duplicate candidate requiring human investigation.
+
+Unavailable or invalid invoice history is not treated
+as evidence of invoice uniqueness.
+
+Invoice purchase order references are compared against
+the supplied purchase order document identifier.
+
+### Integrated Audit Statuses
+
+| Status | Meaning |
+|---|---|
+| AUDIT_MATCH | Implemented financial and business checks passed |
+| AUDIT_EXCEPTION | One or more audit exceptions were identified |
+| EXTRACTION_BLOCKED | Extraction validation failed and reconciliation was not executed |
+
+All three statuses require human review.
+
+An AUDIT_MATCH is not equivalent to payment approval.
+
+### Verified Synthetic Financial Finding
+
+| Financial Field | Purchase Order | Invoice |
+|---|---:|---:|
+| Document ID | PO-227 | INV-1042 |
+| Supplier | Acme Parts | Acme Parts |
+| Quantity | 3 | 3 |
+| Unit Price | USD 120.00 | USD 120.00 |
+| Calculated Total | USD 360.00 | USD 360.00 |
+| Stated Total | USD 360.00 | USD 380.00 |
+
+Deterministic calculation:
+
+    3 x USD 120.00 = USD 360.00
+
+Invoice arithmetic discrepancy:
+
+    USD 380.00 - USD 360.00 = USD 20.00
+
+Invoice versus purchase order discrepancy:
+
+    USD 380.00 - USD 360.00 = USD 20.00
+
+The two exception codes identify the same underlying
+USD 20.00 discrepancy through independent controls.
+
+They must not be aggregated into a USD 40.00 exposure.
+
+Expected exception codes:
+
+- INVOICE_ARITHMETIC_MISMATCH
+- PO_TOTAL_MISMATCH
+
+Human review is required.
+
+Payment authorization remains False.
+
+### Verified Acceptance Scenarios
+
+| ID | Scenario | Expected Status | Result |
+|---|---|---|---|
+| S01 | Exact financial match | AUDIT_MATCH | PASS |
+| S02 | Total discrepancy | AUDIT_EXCEPTION | PASS |
+| S03 | Supplier mismatch | AUDIT_EXCEPTION | PASS |
+| S04 | Missing unit price | EXTRACTION_BLOCKED | PASS |
+| S05 | Duplicate invoice | AUDIT_EXCEPTION | PASS |
+| S06 | Low-confidence extraction | EXTRACTION_BLOCKED | PASS |
+| S07 | Conflicting extracted totals | EXTRACTION_BLOCKED | PASS |
+| S08 | Incorrect PO reference | AUDIT_EXCEPTION | PASS |
+| S09 | Unavailable invoice history | AUDIT_EXCEPTION | PASS |
+| S10 | Unsupported currency | AUDIT_EXCEPTION | PASS |
+
+### Verified Offline Regression Results
+
+| Metric | Observed Result |
+|---|---:|
+| Discovered unittest test methods | 67 |
+| Passed test methods | 67 |
+| Failed test methods | 0 |
+| Regression pass rate | 100% |
+| Regression execution duration | 0.197 seconds |
+
+The reported unittest count represents discovered
+test methods rather than individual parameterized
+subtests or standalone validation cases.
+
+### Verified Acceptance Metrics
+
+| Metric | Observed Result |
+|---|---:|
+| Total acceptance scenarios | 10 |
+| Passed scenarios | 10 |
+| Failed scenarios | 0 |
+| Acceptance pass rate | 100.00% |
+| Extraction blocked | 3 |
+| Human-review routes | 10 |
+| Human-review coverage | 100% |
+| Automatic payment authorizations | 0 |
+| Live API requests | 0 |
+
+### Observed Offline Workflow Duration
+
+| Metric | Observed Duration |
+|---|---:|
+| Mean | 4.169 ms |
+| Median | 4.119 ms |
+| Maximum | 5.450 ms |
+
+Measurements were captured using perf_counter_ns()
+during a local execution of ten synthetic scenarios.
+
+The measured workflow includes extraction validation,
+applicable deterministic reconciliation, JSON
+serialization, and JSON parsing.
+
+These observations exclude live AI extraction,
+network latency, document upload, and dashboard
+rendering.
+
+The results are not production latency benchmarks,
+statistical accuracy estimates, or evidence of
+performance improvement over live AI extraction.
+
+### Source Evidence and JSON Safety
+
+The integrated audit preserves original synthetic
+document text, extraction responses, validation
+results, and relevant duplicate history records.
+
+Decimal values are serialized as JSON strings
+without conversion to floating-point values.
+
+Non-finite Decimal values are rejected during
+serialization.
+
+Acceptance testing verifies evidence preservation
+and unchanged input objects.
+
+### Execution Instructions
+
+From the repository root in PowerShell:
+
+    Set-Location 02_invoice_audit
+
+Run the complete offline unittest regression:
+
+    ..\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
+
+Run the measurable acceptance scenarios:
+
+    ..\.venv\Scripts\python.exe run_audit_scenarios.py
+
+Return to the repository root:
+
+    Set-Location ..
+
+These commands require no live API requests.
+
+### Engineering Guardrails
+
+- Synthetic and fictional financial documents only.
+- API credentials remain in the ignored .env file.
+- No automatic payment authorization.
+- Mandatory human review for all audit outcomes.
+- Extraction failures block integrated reconciliation.
+- Deterministic financial calculations use Decimal.
+- Existing extraction components remain unchanged.
+- No additional third-party dependencies introduced.
+- Measured results are distinguished from expected results.
+
+### Current Limitations
+
+- Single-line synthetic invoice transactions.
+- USD-only financial reconciliation.
+- No tax, discount, shipping, or credit-note processing.
+- No fractional quantities.
+- Supplier identity is based on normalized names,
+  not verified vendor master identifiers.
+- Duplicate detection uses caller-supplied history.
+- No persistent invoice database or concurrency controls.
+- Synthetic extraction confidence is simulated.
+- Offline acceptance scenarios do not exercise live
+  API extraction or the original dataset files.
+- Streamlit dashboard integration remains future work.
+- No production payment system integration.
+
+### Business Value and Engineering Outcome
+
+The implemented audit layer demonstrates how
+AI-assisted document extraction can be combined
+with deterministic financial controls to identify
+invoice discrepancies and preserve review evidence.
+
+Verified synthetic scenarios demonstrate correct
+routing of financial exceptions, supplier mismatches,
+duplicate candidates, and unreliable extraction results.
+
+The system supports human financial review rather
+than autonomous financial authorization.
+
+### Portfolio Achievement
+
+Implemented a modular AI invoice audit pipeline
+with Decimal-based financial reconciliation,
+supplier-scoped duplicate detection, extraction
+validation gates, and evidence-preserving JSON output.
+
+Verified 67 offline unittest methods and 10 synthetic
+acceptance scenarios, with mandatory human review
+across all acceptance scenarios and zero automatic
+payment authorizations.
+
+### Next Development Phase
+
+- Streamlit dashboard integration.
+- Side-by-side invoice and purchase order presentation.
+- Source evidence and exception visualization.
+- Human-review workflow presentation.
+- Recorded technical demonstration.

@@ -1,4 +1,4 @@
-# Project 02 - Engineering Incident Log
+﻿# Project 02 - Engineering Incident Log
 
 Part of the **AICONIC ScaleDown AI Build Cast** series.
 
@@ -882,3 +882,338 @@ with no unexpected untracked files visible.
 
 Learning: Terminal execution context must be verified
 before entering commands.
+
+
+
+---
+
+## Day 03 - Engineering Observations and Quality Gate
+
+### Scope
+
+Deterministic financial reconciliation, business
+validation, extraction integration, source evidence
+preservation, and offline acceptance verification.
+
+Development baseline:
+
+    8f836a362ea1e6fdca7b532aa470fb7cb69e986d
+
+### Observation D03-OBS-001 - Regression Count Interpretation
+
+**Classification:** Engineering measurement observation
+
+**Status:** Resolved
+
+#### Context
+
+The initial Day 03 regression estimate assumed that
+the previously reported 67 offline validation cases
+represented 67 independently discovered unittest
+test methods.
+
+The first financial normalization regression instead
+reported 29 discovered test methods.
+
+#### Root Cause
+
+The initial estimate used a previous validation
+case count without confirming that its counting
+method matched unittest discovery.
+
+Individual validation cases, parameterized subtests,
+standalone validation scripts, and discovered test
+methods are not necessarily equivalent measurement units.
+
+The exact composition of the earlier case count
+was not independently re-established during Day 03.
+
+#### Impact
+
+The anticipated regression count was inaccurate.
+
+No regression failure was observed in the supplied
+financial normalization verification output.
+
+#### Corrective Action
+
+- Record discovered unittest test methods separately.
+- Distinguish expected counts from observed counts.
+- Avoid combining incompatible testing metrics.
+- Use actual terminal summaries as documentation evidence.
+
+#### Verification
+
+| Checkpoint | Verified Test Methods |
+|---|---:|
+| Day 03B | 29 |
+| Day 03E.1 | 56 |
+| Day 03G.1 | 67 |
+
+Final observed regression result:
+
+    Ran 67 tests in 0.197s
+
+    OK
+
+#### Preventive Action
+
+Every reported test metric must identify its counting
+method, execution scope, and verification source.
+
+---
+
+### Observation D03-OBS-002 - Financial Precision Control
+
+**Classification:** Preventive engineering control
+
+**Status:** Implemented and verified
+
+#### Context
+
+Financial calculations require exact decimal
+representation and predictable arithmetic behavior.
+
+Binary floating-point representation can introduce
+precision differences in currency calculations.
+
+#### Corrective Action
+
+- Normalize financial inputs using Decimal.
+- Reject unsupported financial formats.
+- Reject float inputs for financial normalization.
+- Reject non-finite financial values.
+- Prevent silent currency rounding.
+- Establish explicit local arithmetic precision.
+- Serialize Decimal values as JSON strings.
+
+#### Verification
+
+The regression suite includes financial normalization,
+exact decimal arithmetic, independent arithmetic
+precision, and JSON serialization tests.
+
+The synthetic invoice discrepancy was correctly
+identified as USD 20.00.
+
+#### Preventive Action
+
+Do not introduce floating-point conversion into
+financial normalization, reconciliation, or
+financial JSON serialization.
+
+---
+
+### Observation D03-OBS-003 - Duplicate Discrepancy Interpretation
+
+**Classification:** Financial reporting safeguard
+
+**Status:** Implemented and documented
+
+#### Context
+
+The synthetic invoice contains a stated total of
+USD 380.00 against a calculated total and purchase
+order total of USD 360.00.
+
+Two independent validation controls identify
+the discrepancy.
+
+#### Risk
+
+Summing both exception differences would incorrectly
+represent the underlying discrepancy as USD 40.00.
+
+#### Corrective Action
+
+Preserve separate exception codes for arithmetic
+validation and purchase order comparison.
+
+Document that both exception codes refer to the
+same USD 20.00 discrepancy in this synthetic scenario.
+
+#### Verification
+
+Acceptance scenario S02 verifies:
+
+- Calculated invoice total: USD 360.00.
+- Financial exception count: 2.
+- Difference per exception: USD 20.00.
+- Human review required: True.
+- Payment authorized: False.
+
+#### Preventive Action
+
+Do not aggregate exception amounts without
+establishing whether they represent independent
+financial exposures.
+
+---
+
+### Observation D03-OBS-004 - Extraction Safety Gate
+
+**Classification:** AI reliability and financial safety
+
+**Status:** Implemented and verified
+
+#### Context
+
+Financial reconciliation must not operate on
+missing, conflicting, unsupported, or low-confidence
+extracted values.
+
+#### Corrective Action
+
+Reuse the existing Day 02 validate_document()
+pipeline as the mandatory integrated entry gate.
+
+Execute reconciliation only when both documents
+satisfy the extraction validation contract.
+
+Preserve extraction issues and original source
+evidence when reconciliation is blocked.
+
+#### Verification
+
+Three acceptance scenarios were correctly blocked:
+
+- Missing unit price.
+- Low-confidence extraction.
+- Conflicting extracted totals.
+
+The integrated regression suite also verifies
+that the audit function is not called when selected
+extraction validation failures occur.
+
+#### Preventive Action
+
+Do not bypass the extraction validation pipeline
+when integrating the future dashboard.
+
+---
+
+### Observation D03-OBS-005 - Duplicate Invoice History Reliability
+
+**Classification:** Business control safeguard
+
+**Status:** Implemented and verified
+
+#### Context
+
+Invoice identifiers may be reused by different
+suppliers.
+
+An unavailable invoice history does not establish
+that an invoice is unique.
+
+#### Corrective Action
+
+Use a supplier-scoped normalized invoice identity.
+
+Distinguish the following duplicate outcomes:
+
+- DUPLICATE_CANDIDATE
+- NO_MATCH_IN_HISTORY
+- NOT_VERIFIED
+
+Preserve matching historical records as evidence.
+
+Route unavailable or invalid history to human review.
+
+#### Verification
+
+Regression and acceptance coverage includes
+duplicate invoice candidates, supplier-scoped
+identity, invalid history records, and unavailable
+invoice history.
+
+#### Remaining Limitation
+
+The current implementation uses caller-supplied
+synthetic history rather than a persistent,
+concurrency-safe invoice database.
+
+---
+
+### Day 03 - Final Offline Quality Gate
+
+| Verification | Observed Result |
+|---|---|
+| Offline unittest regression | 67/67 passed |
+| Regression execution duration | 0.197 seconds |
+| Acceptance scenarios | 10/10 passed |
+| Acceptance pass rate | 100.00% |
+| Extraction blocked | 3 |
+| Human-review routes | 10/10 |
+| Automatic payment authorizations | 0 |
+| Mean offline workflow duration | 4.169 ms |
+| Median offline workflow duration | 4.119 ms |
+| Maximum offline workflow duration | 5.450 ms |
+| Live API requests during acceptance run | 0 |
+| Existing tracked files before documentation | Unchanged |
+
+### Measurement Limitations
+
+The reported workflow durations represent one
+observed local execution of ten synthetic acceptance
+scenarios.
+
+The measurements include validation, applicable
+reconciliation, JSON serialization, and parsing.
+
+They exclude live extraction, network latency,
+and dashboard rendering.
+
+The acceptance pass rate represents agreement with
+predefined synthetic scenario expectations and
+must not be presented as production model accuracy.
+
+### STAR-L Engineering Summary
+
+**Situation**
+
+The Day 02 extraction pipeline could identify and
+validate document fields but required deterministic
+financial and business controls.
+
+**Task**
+
+Implement a reliable reconciliation layer that
+detects invoice discrepancies without introducing
+automatic financial authorization.
+
+**Action**
+
+Implemented Decimal normalization, arithmetic
+validation, purchase order comparison, supplier
+validation, duplicate detection, PO reference
+validation, extraction integration, and
+evidence-preserving JSON serialization.
+
+**Result**
+
+Verified 67 offline unittest test methods and
+10 synthetic acceptance scenarios.
+
+All acceptance scenarios required human review.
+
+No automatic payment authorizations occurred.
+
+**Learning**
+
+AI extraction reliability and financial correctness
+are separate engineering concerns.
+
+Deterministic validation, explicit safety gates,
+accurate measurement definitions, and traceable
+source evidence are essential for reliable
+AI-assisted financial workflows.
+
+### Outstanding Engineering Actions
+
+- Complete Day 03 documentation integrity checks.
+- Verify Git staging scope and credential exclusion.
+- Commit and push the Day 03 implementation.
+- Integrate the audit pipeline with Streamlit.
+- Validate dashboard presentation and review controls.
+- Prepare the recorded technical demonstration.
