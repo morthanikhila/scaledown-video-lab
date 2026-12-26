@@ -1217,3 +1217,213 @@ AI-assisted financial workflows.
 - Integrate the audit pipeline with Streamlit.
 - Validate dashboard presentation and review controls.
 - Prepare the recorded technical demonstration.
+
+<!-- DAY-04-INCIDENT-CLOSEOUT -->
+
+---
+
+## Day 04: Dashboard Engineering Incident Closeout
+
+### INV-04A-001: Regression Import Resolution
+
+Status: Resolved.
+
+Context:
+
+Running the backend regression suite from the repository root
+produced import failures for project-local modules.
+
+Root cause:
+
+The project directory was not available in the module search
+path for the selected test invocation.
+
+Corrective action:
+
+Temporarily configured PYTHONPATH to include the invoice audit
+project directory and repository root.
+
+Restored the original environment variable in a finally block.
+
+Verification:
+
+All 67 existing backend test methods passed after the correction.
+
+Preventive control:
+
+Use the documented PowerShell regression command with explicit
+project paths and environment restoration.
+
+### INV-04E-4-001: Audit Export Scope Error
+
+Status: Resolved.
+
+Context:
+
+The export renderer was initially invoked from a function that
+did not have access to the selected scenario variable.
+
+Root cause:
+
+The export call was placed in the audit result rendering scope
+instead of the audit execution scope.
+
+Corrective action:
+
+Moved the export renderer invocation to the execution function,
+where both the current scenario and audit result are available.
+
+Verification:
+
+Validated ten scenario exports, three blocked extraction reports,
+unsafe export rejection, exact Decimal serialization, and stale
+export cleanup.
+
+Browser downloads were also verified for S01, S02, and S04.
+
+Preventive control:
+
+Keep scenario-dependent rendering within a scope that explicitly
+receives the selected scenario and associated audit result.
+
+### INV-04F-4C-001: Windows Network Interception Failure
+
+Status: Resolved through test-boundary correction.
+
+Environment:
+
+- Windows
+- Python 3.13.3
+- Streamlit 1.68.0
+
+Observed symptom:
+
+The initial network interception test failed during Streamlit
+AppTest execution.
+
+The supplied traceback included an asyncio ProactorEventLoop
+cleanup error reporting a missing `_ssock` attribute.
+
+Probable root cause:
+
+The test globally intercepted Python socket connection methods
+while Streamlit reran the application.
+
+This likely interfered with legitimate internal Windows
+asyncio socket initialization.
+
+The original initiating exception was not captured in the
+supplied traceback, so the exact causal sequence remains
+provisional.
+
+The failure did not establish that the audit application
+attempted an external API request.
+
+Corrective action:
+
+Restricted socket interception to direct execution of the
+audit function.
+
+Removed Streamlit widget interactions and reruns from the
+network interception scope.
+
+Retained separate UI-level failure recovery tests.
+
+Intercepted methods:
+
+- socket.socket.connect
+- socket.socket.connect_ex
+- socket.create_connection
+
+Verification:
+
+The corrected test executed all ten synthetic scenarios and
+asserted that none of the intercepted methods were called.
+
+The subsequent complete regression suite passed all 85 tests
+in an observed 11.464 seconds.
+
+The final expanded regression suite contains 91 test methods.
+
+Preventive control:
+
+Mock dependencies at the narrowest appropriate execution
+boundary.
+
+Avoid globally intercepting framework infrastructure during
+application initialization or UI reruns.
+
+Limitation:
+
+This test does not establish operating-system-level network
+isolation, browser network isolation, or interception of every
+possible networking mechanism.
+
+### Final Day 04 Verification Summary
+
+Date: 2026-12-26.
+
+| Control | Verified result |
+|---|---|
+| Backend regression inventory | 67 test methods |
+| Dashboard regression inventory | 24 test methods |
+| Complete regression inventory | 91 test methods |
+| Unique synthetic scenarios | 10 |
+| Measured audit executions | 100 |
+| Expected outcomes matched | 100 |
+| Mandatory human-review flags | 100 |
+| Automatic payment authorizations | 0 |
+| JSON reports validated | 100 |
+| Median local audit latency | 3.644 ms |
+| P95 local audit latency | 5.876 ms |
+| Existing tracked files before documentation | Unchanged |
+| Root .env protection | Ignored and untracked |
+| PYTHONPATH restoration | Passed |
+
+### Engineering Lessons
+
+1. AI extraction must not be treated as verified financial truth.
+2. Deterministic validation must precede reconciliation.
+3. Monetary calculations require exact decimal arithmetic.
+4. Human-review requirements must be enforced as invariants.
+5. Failed execution must invalidate stale financial evidence.
+6. Test infrastructure can introduce failures unrelated to
+   application business logic.
+7. Dependency mocking must respect runtime boundaries.
+8. Synthetic measurements must disclose workload and timing scope.
+9. Passing tests do not establish production readiness.
+10. Financial evidence exports must not be represented as payment
+    authorization or completed human review.
+
+### INV-04G-001: Documentation EOF Whitespace
+
+Status: Resolved.
+
+Context:
+
+The Day 04 documentation append operation introduced extra
+blank lines at the end of README.md and INCIDENT_LOG.md.
+
+Detection:
+
+The git diff --check quality gate reported new blank lines
+at EOF and stopped the documentation verification.
+
+Corrective action:
+
+Normalized the trailing whitespace using byte-level Python
+file operations while preserving internal document content.
+
+Verification:
+
+The documentation marker checks and Git whitespace checks
+passed. Protected backend components and the verified
+Streamlit dashboard remained unchanged.
+
+Preventive control:
+
+Normalize appended documentation to exactly one final
+newline before executing Git whitespace validation.
+
+The LF-to-CRLF Git warnings were non-blocking and did not
+require changes to repository configuration.

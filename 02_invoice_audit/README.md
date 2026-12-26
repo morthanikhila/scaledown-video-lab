@@ -1616,3 +1616,309 @@ payment authorizations.
 - Source evidence and exception visualization.
 - Human-review workflow presentation.
 - Recorded technical demonstration.
+
+<!-- DAY-04-DASHBOARD-FINAL -->
+
+---
+
+## Day 04: Interactive Invoice Audit Dashboard
+
+### Executive Summary
+
+Project 02 demonstrates an AI-assisted invoice auditing workflow
+that separates extraction from deterministic financial validation,
+purchase order reconciliation, business controls, and human review.
+
+The Streamlit dashboard provides an interactive, offline demonstration
+using fictional invoices, purchase orders, extraction responses,
+and invoice history.
+
+The application does not authorize payments.
+
+### Business Problem
+
+Unstructured invoice data can contain missing fields, conflicting
+values, incorrect totals, supplier mismatches, duplicate invoices,
+and unsupported financial information.
+
+AI-generated extraction results must therefore be validated before
+they can support financial decisions.
+
+The project addresses this problem through deterministic controls,
+explicit exception reporting, source evidence, and mandatory human
+review.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    A[Synthetic invoice and purchase order] --> B[Synthetic extraction responses]
+    B --> C[Extraction validation]
+    C --> D{Extraction acceptable?}
+    D -->|No| E[EXTRACTION_BLOCKED]
+    D -->|Yes| F[Decimal financial validation]
+    F --> G[Invoice and PO reconciliation]
+    G --> H[Business controls]
+    H --> I{Exceptions detected?}
+    I -->|Yes| J[AUDIT_EXCEPTION]
+    I -->|No| K[AUDIT_MATCH]
+    E --> L[Mandatory human review]
+    J --> L
+    K --> L
+    L --> M[Streamlit evidence dashboard]
+    M --> N[Validated JSON evidence export]
+    L --> O[Payment authorization disabled]
+```
+
+### Dashboard Capabilities
+
+- Selection of ten synthetic invoice audit scenarios.
+- Original invoice and purchase order source documents.
+- Inspection of synthetic extraction responses.
+- Invoice history and business control evidence.
+- Explicit user-triggered audit execution.
+- Financial reconciliation using Decimal values.
+- Stated and calculated financial totals.
+- Supplier and duplicate invoice controls.
+- Extraction validation and exception reporting.
+- Status-specific human-review guidance.
+- Validated JSON evidence downloads.
+- Session-state cleanup when scenarios change.
+- Fail-closed recovery after execution errors.
+- Offline audit execution without live API requests.
+
+### Component Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| `app.py` | Streamlit interface, audit execution boundary, evidence presentation and export |
+| `financial_validator.py` | Deterministic financial validation |
+| `reconciliation_engine.py` | Invoice and purchase order reconciliation |
+| `business_controls.py` | Supplier, invoice identity and duplicate controls |
+| `integrated_audit.py` | Integrated audit orchestration and serialization |
+| `run_audit_scenarios.py` | Synthetic acceptance scenarios |
+| `tests/test_dashboard.py` | Persistent dashboard and safety regression tests |
+
+### Audit Status Definitions
+
+| Status | Meaning |
+|---|---|
+| `AUDIT_MATCH` | No exception detected by the implemented controls |
+| `AUDIT_EXCEPTION` | One or more audit exceptions require investigation |
+| `EXTRACTION_BLOCKED` | Extraction validation prevented financial reconciliation |
+
+An audit match is not an invoice approval.
+
+All statuses require human review, and automatic payment
+authorization remains disabled.
+
+### Synthetic Scenario Coverage
+
+| Scenario | Demonstrated condition | Expected outcome |
+|---|---|---|
+| S01 | Exact financial match | AUDIT_MATCH |
+| S02 | Invoice total discrepancy | AUDIT_EXCEPTION |
+| S03 | Supplier mismatch | AUDIT_EXCEPTION |
+| S04 | Missing unit price | EXTRACTION_BLOCKED |
+| S05 | Duplicate invoice | AUDIT_EXCEPTION |
+| S06 | Low-confidence extraction | EXTRACTION_BLOCKED |
+| S07 | Conflicting extracted totals | EXTRACTION_BLOCKED |
+| S08 | Incorrect purchase order reference | AUDIT_EXCEPTION |
+| S09 | Unavailable invoice history | AUDIT_EXCEPTION |
+| S10 | Unsupported currency | AUDIT_EXCEPTION |
+
+### Verified Regression Test Inventory
+
+| Test category | Permanent test methods |
+|---|---:|
+| Existing backend regression tests | 67 |
+| Dashboard foundation | 6 |
+| Financial and business control presentation | 6 |
+| Controlled backend failure injection | 4 |
+| UI failure recovery | 1 |
+| Audit-boundary network interception | 1 |
+| JSON export and session isolation | 6 |
+| Total | 91 |
+
+The Day 04 dashboard adds 24 permanent test methods to the
+67-test backend foundation.
+
+The test inventory increased by 35.82 percent. This is not
+a statement about measured code coverage.
+
+### Measured Synthetic Demonstration
+
+Measurement date: 2026-12-26.
+
+Environment:
+
+- Python 3.13.3
+- Windows
+- AMD64 architecture
+- Streamlit 1.68.0
+
+Methodology:
+
+- Ten unique synthetic scenarios.
+- Two warm-up rounds, excluded from timing.
+- Ten measured rounds.
+- One hundred measured audit executions.
+- Timing collected using `time.perf_counter_ns()`.
+- P95 calculated using the nearest-rank method.
+- Outcome and safety assertions checked for every execution.
+- JSON export generation validated outside the timed interval.
+
+| Measurement | Observed result |
+|---|---:|
+| Unique synthetic scenarios | 10 |
+| Excluded warm-up executions | 20 |
+| Measured executions | 100 |
+| Expected outcomes matched | 100 |
+| AUDIT_MATCH | 10 |
+| AUDIT_EXCEPTION | 60 |
+| EXTRACTION_BLOCKED | 30 |
+| Mandatory human-review flags | 100 |
+| Automatic payment authorizations | 0 |
+| JSON reports validated | 100 |
+| Minimum execution latency | 2.635 ms |
+| Median execution latency | 3.644 ms |
+| P95 execution latency | 5.876 ms |
+| Maximum execution latency | 6.801 ms |
+
+The measurements cover local `execute_audit()` execution,
+including backend validation and the serialization check.
+
+They exclude Streamlit rendering, browser latency, JSON export
+generation, and external API latency.
+
+These are observed measurements from a repeated synthetic
+workload on one local environment. They are not production
+throughput, independent invoice accuracy, or live AI benchmarks.
+
+### JSON Evidence Export
+
+The downloadable JSON report contains:
+
+- Schema version.
+- Project identifier.
+- Synthetic scenario identifier and name.
+- Synthetic data classification.
+- Offline execution mode.
+- Complete serialized audit result.
+- Extraction and source evidence.
+- Financial and business control results.
+- Review reasons and safety flags.
+
+Decimal financial values are serialized as strings to preserve
+their exact decimal representation.
+
+Browser downloads were manually verified for S01, S02, and S04,
+covering all three audit statuses.
+
+The downloaded JSON objects matched freshly generated reports
+from the same export builder.
+
+The export is an evidence artifact, not an approval record,
+payment instruction, digitally signed document, or proof of
+completed human review.
+
+### Running the Dashboard
+
+From the repository root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run .\02_invoice_audit\app.py
+```
+
+Select a synthetic scenario and click **Run Audit**.
+
+Review the extraction evidence, financial reconciliation,
+business controls, exceptions, and human-review guidance.
+
+Use **Download Audit JSON** to export the current audit evidence.
+
+No API credentials are required for this offline dashboard.
+
+### Running the Complete Regression Suite
+
+From the repository root in PowerShell:
+
+```powershell
+$root = (Get-Location).Path
+$previousPythonPath = $env:PYTHONPATH
+
+try {
+    $env:PYTHONPATH = "$root\02_invoice_audit;$root"
+
+    & ".\.venv\Scripts\python.exe" -m unittest discover `
+        -s 02_invoice_audit/tests -v
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Regression suite failed"
+    }
+}
+finally {
+    if ($null -eq $previousPythonPath) {
+        Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+    }
+    else {
+        $env:PYTHONPATH = $previousPythonPath
+    }
+}
+```
+
+Expected test inventory: 91 permanent test methods.
+
+Streamlit may emit missing ScriptRunContext warnings during
+bare-mode testing. Test failures and application exceptions
+must still be investigated.
+
+### Engineering Guardrails
+
+- Use fictional financial documents and synthetic data only.
+- Keep credentials in an ignored, untracked `.env` file.
+- Use Decimal for monetary calculations.
+- Reject unsafe or unsupported audit results.
+- Block reconciliation when extraction validation fails.
+- Require human review for every audit outcome.
+- Never automatically authorize payments.
+- Clear stale evidence when execution fails or scenarios change.
+- Preserve exact serialized financial values.
+- Report observed measurements without unsupported claims.
+
+### Engineering Limitations
+
+- The dashboard uses synthetic extraction responses rather than
+  live AI extraction.
+- Ten scenarios do not establish general financial audit accuracy.
+- Duplicate detection depends on the supplied invoice history.
+- An unavailable history cannot establish that an invoice is unique.
+- No-match outcomes do not constitute payment approval.
+- Exception counts are not equivalent to financial exposure.
+- Independent discrepancy controls must not be summed blindly.
+- Cross-currency differences are not validated foreign-exchange
+  calculations.
+- Network interception covers selected Python socket connection
+  methods at the audit execution boundary, not the entire process,
+  browser, operating system, or every networking mechanism.
+- Session isolation tests cover independent AppTest instances,
+  not production multi-user security.
+- Export metadata is not cryptographically bound to the result.
+- JSON export tests do not establish document authenticity.
+- This project is an educational prototype, not a production
+  accounts-payable or financial compliance system.
+
+### Portfolio Outcome
+
+Implemented an interactive AI-assisted invoice audit prototype
+with deterministic Decimal reconciliation, business controls,
+mandatory human review, validated JSON evidence export,
+and 91 permanent regression tests.
+
+Verified 100 expected outcomes across repeated executions of
+ten synthetic scenarios, with zero automatic payment
+authorizations.
+
+Observed local median audit execution latency of 3.644 ms
+and P95 latency of 5.876 ms within the documented measurement
+boundary.
