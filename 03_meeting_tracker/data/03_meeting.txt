@@ -1,0 +1,25 @@
+﻿MEETING ID: MTG-003-001
+PROJECT: Atlas
+MEETING DATE: 2026-12-28
+DURATION: 60 minutes
+DATA CLASSIFICATION: SYNTHETIC - FICTIONAL DEMO ONLY
+
+[00:00] Daniel: Welcome to the Project Atlas pilot planning meeting. Today we will finalize the pilot scope, testing environment, and deployment approach.
+
+[00:06] Ava: The team has approved the pilot scope to include customer onboarding and account validation.
+
+[00:12] Ben: We have decided to use the staging environment for all pilot testing.
+
+[00:18] Maya: The team has approved a phased deployment approach instead of a full production rollout.
+
+[00:24] Ava: I will prepare the pilot test plan by 2027-01-04.
+
+[00:30] Ben: I will configure the staging environment by 2027-01-05.
+
+[00:36] Maya: I will complete the deployment risk assessment by 2027-01-06.
+
+[00:42] Ava: Unstable API response times remain a risk. The acceptable API latency threshold is still an open question.
+
+[00:48] Ben: Delayed infrastructure access remains a risk. The required number of pilot users is still an open question.
+
+[00:59] Daniel: The three decisions and three action assignments are confirmed. All proposed action tracker entries must be reviewed before export. No additional tasks or deadlines were agreed.

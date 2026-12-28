@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "meeting_id": "MTG-003-001",
+  "project": "Atlas",
+  "meeting_date": "2026-12-28",
+  "synthetic": true,
+  "human_review_required": true,
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "decision": "Approve customer onboarding and account validation as pilot scope.",
+      "source_timestamp": "00:06",
+      "source_text": "The team has approved the pilot scope to include customer onboarding and account validation."
+    },
+    {
+      "decision_id": "DEC-002",
+      "decision": "Use the staging environment for all pilot testing.",
+      "source_timestamp": "00:12",
+      "source_text": "We have decided to use the staging environment for all pilot testing."
+    },
+    {
+      "decision_id": "DEC-003",
+      "decision": "Approve a phased deployment approach.",
+      "source_timestamp": "00:18",
+      "source_text": "The team has approved a phased deployment approach instead of a full production rollout."
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "ACT-001",
+      "action": "Prepare the pilot test plan",
+      "owner": "Ava",
+      "due_date": "2027-01-04",
+      "source_timestamp": "00:24",
+      "source_text": "I will prepare the pilot test plan by 2027-01-04."
+    },
+    {
+      "action_id": "ACT-002",
+      "action": "Configure the staging environment",
+      "owner": "Ben",
+      "due_date": "2027-01-05",
+      "source_timestamp": "00:30",
+      "source_text": "I will configure the staging environment by 2027-01-05."
+    },
+    {
+      "action_id": "ACT-003",
+      "action": "Complete the deployment risk assessment",
+      "owner": "Maya",
+      "due_date": "2027-01-06",
+      "source_timestamp": "00:36",
+      "source_text": "I will complete the deployment risk assessment by 2027-01-06."
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RSK-001",
+      "risk": "Unstable API response times",
+      "source_timestamp": "00:42",
+      "source_text": "Unstable API response times remain a risk."
+    },
+    {
+      "risk_id": "RSK-002",
+      "risk": "Delayed infrastructure access",
+      "source_timestamp": "00:48",
+      "source_text": "Delayed infrastructure access remains a risk."
+    }
+  ],
+  "open_questions": [
+    {
+      "question_id": "QUE-001",
+      "question": "What is the acceptable API latency threshold?",
+      "source_timestamp": "00:42",
+      "source_text": "The acceptable API latency threshold is still an open question."
+    },
+    {
+      "question_id": "QUE-002",
+      "question": "How many pilot users are required?",
+      "source_timestamp": "00:48",
+      "source_text": "The required number of pilot users is still an open question."
+    }
+  ]
+}
