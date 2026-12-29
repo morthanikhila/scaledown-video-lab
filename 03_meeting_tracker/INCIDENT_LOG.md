@@ -128,3 +128,226 @@ improvement has been measured.
 
 Inspect the existing ScaleDown client and implement
 validated Summarize and Extract integration.
+
+---
+
+## Day 02 - Engineering Risk Review
+
+### Session Scope
+
+Validated Summarize and Extract integration, source
+evidence, association candidates, regression testing
+and controlled live API structural verification.
+
+The following records describe engineering risks and
+preventive controls. They are not claims of observed
+production incidents.
+
+### P03-RISK-001 - Malformed or Truncated Responses
+
+**Context:** Model responses may contain invalid JSON,
+duplicate keys or incomplete generated content.
+
+**Root cause:** Generative responses and transport
+envelopes cannot be assumed structurally reliable.
+
+**Action:** Introduced strict response validation,
+completion-status checks and JSON parsing controls.
+
+**Impact:** Tested malformed response cases are rejected
+instead of silently entering downstream processing.
+
+**Status:** Mitigated for covered regression cases.
+
+### P03-RISK-002 - Multiple Entity Loss
+
+**Context:** Selecting only the first extracted value
+may discard valid actions, owners or deadlines.
+
+**Root cause:** First-match extraction is unsuitable
+for multi-entity meeting transcripts.
+
+**Action:** Preserve every returned entity and report
+missing entity types explicitly.
+
+**Impact:** Multiple and repeated entity matches remain
+available for evidence and relationship validation.
+
+**Status:** Mitigated for covered regression cases.
+
+### P03-RISK-003 - Incorrect Positional Associations
+
+**Context:** Independent entity lists may have different
+ordering and cardinality.
+
+**Root cause:** Positional pairing assumes relationships
+that the source transcript may not support.
+
+**Action:** Generate association candidates from common
+source-line evidence instead of positional pairing.
+
+**Impact:** Shuffled synthetic fixtures can be associated
+without depending on entity list order.
+
+**Residual risk:** Co-occurrence is not semantic proof.
+
+**Status:** Partially mitigated; human review required.
+
+### P03-RISK-004 - Unsupported Source Claims
+
+**Context:** Extracted entities may not appear in the
+original meeting transcript.
+
+**Root cause:** Model hallucination, paraphrasing or
+incorrect extraction.
+
+**Action:** Recompute exact source matches and preserve
+all matching locations and source context.
+
+**Impact:** Unsupported and ambiguous entities receive
+explicit review findings.
+
+**Residual risk:** Substring matching may match within
+larger words and may reject legitimate paraphrases.
+
+**Status:** Partially mitigated.
+
+### P03-RISK-005 - Confidence Misinterpretation
+
+**Context:** High model confidence may be mistaken for
+verified factual correctness.
+
+**Root cause:** Model confidence is not independent
+evidence or a calibrated accuracy guarantee.
+
+**Action:** Introduced a provisional Decimal threshold
+of 0.80 and explicit confidence classifications.
+
+**Impact:** Low, missing and invalid confidence values
+are visible to reviewers.
+
+**Status:** Review policy implemented; calibration
+remains unverified.
+
+### P03-RISK-006 - Source Transcript Mismatch
+
+**Context:** Extraction results could be evaluated
+against a modified or unrelated transcript.
+
+**Root cause:** Filename equality does not establish
+content identity.
+
+**Action:** Attach and verify SHA-256 fingerprints.
+
+**Impact:** Mismatched source content is rejected.
+
+**Status:** Mitigated for covered regression cases.
+
+### P03-RISK-007 - Unverified Semantic Relationships
+
+**Context:** Negated, hypothetical or unrelated
+statements may contain the same entity values.
+
+**Root cause:** Exact source-line matching does not
+resolve semantic intent or discourse relationships.
+
+**Action:** Keep association_verified false and
+approval_status pending_review.
+
+**Impact:** Candidate generation is not represented
+as confirmed task assignment.
+
+**Status:** Open; mandatory human review retained.
+
+### P03-RISK-008 - Shared Client Dependency
+
+**Context:** Project 03 requires access to the raw
+response envelope and completion metadata.
+
+**Action:** Reuse the existing private _post transport
+during controlled live verification.
+
+**Impact:** Completed projects and the shared client
+remain unchanged.
+
+**Residual risk:** Dependency on a private function
+creates potential compatibility risk.
+
+**Status:** Live structural smoke test passed;
+long-term transport abstraction remains open.
+
+### P03-RISK-009 - Unsupported Performance Claims
+
+**Context:** Mocked tests and successful API responses
+may be incorrectly presented as AI accuracy evidence.
+
+**Action:** Separate offline regression results,
+live structural verification and future ground-truth
+evaluation.
+
+**Impact:** No extraction precision, recall, semantic
+accuracy or latency benchmark is claimed.
+
+**Status:** Measurement policy enforced.
+
+### P03-RISK-010 - Incomplete Live Measurement Record
+
+**Context:** The successful live completion banner was
+captured, but detailed generated outputs, entity counts
+and request durations were not retained in the available
+session record.
+
+**Action:** Document only the supported structural
+verification outcome.
+
+**Impact:** Detailed AI quality and latency evaluation
+cannot be reconstructed from the completion banner.
+
+**Preventive control:** Future evaluation runs should
+produce sanitized, persistent measurement reports.
+
+**Status:** Open; persistent evaluation runner planned.
+
+### Day 02 Verification Summary
+
+- Five core implementation modules created.
+- Forty persistent offline regression methods passed.
+- Both live model pipelines passed structural checks.
+- No automatic approvals.
+- Original synthetic dataset preserved.
+- Existing shared client preserved.
+- Completed projects preserved.
+- No confirmed runtime failures reported in the
+  available checkpoint outputs.
+- AI accuracy and latency benchmarks remain unmeasured.
+
+### P03-INC-001 - Documentation EOF Whitespace
+
+**Classification:** Observed development incident.
+
+**Context:** Day 02H.1 documentation updates completed
+successfully, but Git whitespace validation failed.
+
+**Observed failure:** git diff --check reported new blank
+lines at EOF in README.md and INCIDENT_LOG.md.
+
+**Root cause:** Extra trailing newlines introduced by
+the PowerShell documentation append operation.
+
+**Impact:** Documentation delivery checkpoint stopped.
+No Python implementation failure was reported.
+
+**Observed regression result:** 40/40 tests passed in
+0.045 seconds before the documentation failure.
+
+This duration represents one offline test-suite execution,
+not an AI inference or API latency benchmark.
+
+**Corrective action:** Remove unnecessary trailing
+newlines while retaining one terminating newline.
+
+**Preventive control:** Validate documentation whitespace
+before staging and committing changes.
+
+**Status:** Corrective action applied; verification
+required before GitHub delivery.

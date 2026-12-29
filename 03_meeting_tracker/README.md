@@ -182,3 +182,188 @@ integration is implemented and verified.
 
 ScaleDown AI Technical Video Playbook,
 6 November 2026, Project 03, page 7.
+
+---
+
+## Day 02 - Validated AI Integration
+
+### Context
+
+Meeting summaries alone do not provide a reliable action
+tracker. Independently extracted actions, owners and
+deadlines may be incorrectly associated, unsupported by
+source evidence or incomplete.
+
+Day 02 establishes a validated AI integration foundation
+using the fictional Project Atlas meeting transcript.
+
+### Implementation Architecture
+
+```text
+Original synthetic meeting transcript
+    |
+    +--> ScaleDown Summarize
+    |       |
+    |       +--> Response structure validation
+    |       +--> Pending-review meeting recap
+    |
+    +--> ScaleDown Extract
+            |
+            +--> Response structure validation
+            +--> Multiple entity preservation
+            +--> Source evidence validation
+            +--> Association candidate generation
+            +--> Mandatory human review
+```
+
+Both models receive the same original transcript.
+The generated summary is not used as extraction input.
+
+### Core Modules
+
+| Module | Responsibility |
+|---|---|
+| response_validator.py | Validate response envelopes, completion status and JSON content |
+| meeting_summarizer.py | Construct Summarize requests and return reviewable summaries |
+| meeting_extractor.py | Construct Extract requests and preserve multiple entities |
+| source_evidence.py | Locate source matches, offsets and confidence findings |
+| association_validator.py | Generate conservative relationship candidates |
+| tests/test_meeting_pipeline.py | Persistent offline regression suite |
+
+### Response Validation Controls
+
+- Require a valid response envelope.
+- Require exactly one completion choice.
+- Reject missing or unsupported completion status.
+- Reject truncated responses.
+- Reject malformed JSON.
+- Reject duplicate JSON object keys.
+- Reject non-standard JSON numeric constants.
+- Validate required content fields and data types.
+
+### Summarize Integration
+
+The request asks for four recap categories:
+
+1. Decisions
+2. Action Items
+3. Risks
+4. Open Questions
+
+The model is instructed not to invent commitments,
+owners, deadlines or decisions.
+
+The current validator checks summary structure.
+Semantic correctness and complete category coverage
+require separate evaluation.
+
+### Extract Integration
+
+Requested entity types:
+
+- action
+- owner
+- due_date
+
+All returned entity matches are preserved, including
+repeated values. Missing entity types are reported
+explicitly rather than populated with invented values.
+
+### Source Evidence Controls
+
+- Case-sensitive exact substring matching.
+- Preservation of all matching source occurrences.
+- Zero-based start and exclusive end character offsets.
+- Original source-line context.
+- SHA-256 transcript fingerprint verification.
+- Unsupported and ambiguous evidence classifications.
+- Explicit handling of missing or invalid confidence.
+
+Confidence is evaluated using Decimal with a provisional
+threshold of 0.80.
+
+This threshold is an application review policy, not a
+calibrated model-confidence guarantee.
+
+### Association Validation
+
+The current engine generates candidates using source-line
+co-occurrence.
+
+It does not pair independent entity lists by position.
+
+Missing or ambiguous owners and deadlines remain null.
+Candidate options and supporting evidence are preserved.
+
+Same-line co-occurrence does not establish semantic
+correctness. Every candidate remains pending human review.
+
+### Verification Results
+
+| Metric | Result |
+|---|---|
+| Core implementation modules | 5 |
+| Persistent offline regression methods | 40 |
+| Persistent regression outcome | 40/40 passed |
+| Live Summarize structural verification | Passed |
+| Live Extract structural verification | Passed |
+| Successful live model pipelines | 2/2 |
+| Automatic approvals | 0 |
+| AI extraction precision | Not measured |
+| AI extraction recall | Not measured |
+| AI relationship accuracy | Not measured |
+| Summary factual accuracy | Not measured |
+| API latency benchmark | Not established |
+
+Live structural results were confirmed through the
+successful Day 02G.2 terminal completion status.
+
+Detailed generated outputs, entity counts and individual
+request durations were not retained in the available
+session record.
+
+Offline fixtures are not actual ScaleDown predictions.
+
+### Run Offline Regression Tests
+
+From the repository root using Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s 03_meeting_tracker/tests -v
+```
+
+The regression suite uses mocked API responses and
+does not require live API calls.
+
+### Security and Operational Guardrails
+
+- Use synthetic or fictional meeting data only.
+- Store API credentials in the ignored .env file.
+- Never commit credentials or raw sensitive API logs.
+- Preserve original source evidence.
+- Do not invent owners or deadlines.
+- Require human review for every action candidate.
+- Do not automatically approve or assign actions.
+- Do not claim unmeasured AI performance.
+
+### Engineering Impact
+
+The implementation separates model-generated content
+from deterministic validation and human judgment.
+
+This creates a testable foundation for an evidence-aware
+meeting action tracker while reducing the risk of
+unsupported commitments and incorrect assignments.
+
+### Remaining Work
+
+- Persistent live evaluation runner.
+- Ground-truth entity and relationship scoring.
+- Summary category coverage and factual evaluation.
+- Improved source-boundary and semantic validation.
+- Streamlit reviewer interface.
+- Explicit human approval and controlled export.
+- Repeatable performance measurement.
+
+Day 02 completes the validated AI integration foundation.
+It does not represent final Project 03 delivery.
