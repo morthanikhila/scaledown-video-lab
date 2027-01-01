@@ -367,3 +367,77 @@ unsupported commitments and incorrect assignments.
 
 Day 02 completes the validated AI integration foundation.
 It does not represent final Project 03 delivery.
+
+## Day 03 - Controlled Live Evaluation
+
+### Context
+
+Evaluate the ScaleDown meeting pipeline against an independently
+defined synthetic ground-truth dataset.
+
+### Implementation
+
+- Ground-truth validation with source evidence and SHA-256 fingerprints.
+- Decimal-based entity precision, recall and F1.
+- Complete action-owner-deadline relationship evaluation.
+- Category-aware summary exact-match evaluation.
+- Prediction adapter with mandatory human-review boundaries.
+- Controlled live evaluation runner with transport and end-to-end timing.
+- Sanitized, reproducible evaluation results.
+
+### Observed results
+
+| Measurement | Result |
+|---|---|
+| Unique synthetic datasets | 1 |
+| Transport invocations | 6 |
+| Completed evaluations | 6/6 |
+| Failed evaluations | 0 |
+| Extract entity F1 | 1.0000 in all three runs |
+| Source-assisted relationship F1 | 1.0000 in all three runs |
+| Unresolved extraction candidates | 0 across three runs |
+| Structured summary F1 | Unavailable |
+| Extract median transport latency | 20987.420 ms |
+| Extract P95 transport latency | 28915.578 ms |
+| Summarize median transport latency | 26027.945 ms |
+| Summarize P95 transport latency | 27326.657 ms |
+| Persistent offline regression tests | 190/190 |
+| Automatic approvals | 0 |
+
+### Reproduction
+
+Run offline regression tests from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s 03_meeting_tracker/tests -p "test_*.py" -q
+```
+
+Run controlled live evaluation:
+
+```powershell
+.\.venv\Scripts\python.exe 03_meeting_tracker/run_live_evaluation.py
+```
+
+Live execution requires configured credentials in the ignored
+.env file and performs six bounded transport invocations.
+Internal client retries, if any, are not counted separately.
+
+### Evidence
+
+- Sanitized measured results: `evaluation_results.json`
+- Local detailed report: `output/03_meeting_tracker/live_evaluation.json`
+  relative to the repository root; excluded from Git.
+
+### Limitations
+
+- Three repeated runs per model on one unique fictional dataset.
+- Results are descriptive, not a production benchmark.
+- Relationship metrics measure source-assisted pipeline performance,
+  not standalone model relationship accuracy.
+- Summary responses were structurally valid but not eligible for
+  structured exact-match scoring.
+- Semantic factual accuracy and confirmed hallucinations remain
+  unmeasured.
+- Transport latency includes client and network overhead.
+- P95 uses nearest rank and is based on only three samples.
+- Human review remains mandatory regardless of evaluation scores.

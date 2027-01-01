@@ -351,3 +351,40 @@ before staging and committing changes.
 
 **Status:** Corrective action applied; verification
 required before GitHub delivery.
+
+## Day 03 - Controlled Live Evaluation
+
+### Observed issue: Summary measurement eligibility
+
+- Observation: All three live summary responses completed successfully
+  but were unavailable for structured exact-match evaluation.
+- Root cause: The summary pipeline returns a string while the evaluator
+  requires a specific category-based structured representation.
+- Impact: No live summary exact-match F1 can be reported.
+- Control: Preserve original predictions locally and represent
+  unavailable metrics as null.
+- Status: Measurement limitation remains open.
+- Follow-up: Human semantic assessment or an explicitly validated
+  structured-summary contract.
+
+### Observed issue: Transport latency variability
+
+- Observation: Transport latency varied substantially across repeated
+  requests on the same synthetic dataset.
+- Extract median: 20987.420 ms.
+- Extract P95: 28915.578 ms.
+- Summarize median: 26027.945 ms.
+- Summarize P95: 27326.657 ms.
+- Root cause: Not established by available instrumentation.
+- Impact: Small-sample timing cannot support a production SLA.
+- Control: Record individual observations, median, P95 and sample count.
+- Status: Documented limitation; no unsupported optimization claim.
+
+### Safety and delivery evidence
+
+- Persistent regression tests: 190/190.
+- Completed live evaluations: 6/6.
+- Automatic approvals: 0.
+- Human review: Required.
+- Detailed model responses excluded from the committed metrics report.
+- No additional API calls required for documentation.
